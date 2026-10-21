@@ -13,6 +13,7 @@ which never leave your computer, and the pages it opens in your browser.
 - [Sync settings](#sync-settings)
 - [Unlink](#unlink)
 - [The destinations connection](#the-destinations-connection)
+- [Guides](#guides)
 - [Inside your client](#inside-your-client)
 - [Pages it opens in your browser](#pages-it-opens-in-your-browser)
 
@@ -26,17 +27,19 @@ which never leave your computer, and the pages it opens in your browser.
 | [Sync settings](#sync-settings) | `GET https://osrsindex.com/api/v1/tracker/plugin-config` | Linked and logged in: at the first game tick, then about once an hour |
 | [Unlink](#unlink) | `DELETE https://osrsindex.com/api/v1/tracker/token` | Once, when you click **Unlink this client** |
 | [Destinations](#the-destinations-connection) | WebSocket to `wss://relay.osrsindex.com/v1/destinations` | Linked, logged in and **Receive destinations** on: held open |
+| [Guide list](#guides) | `GET https://osrsindex.com/api/v1/guides` | When you open the Guides tab: at most once an hour. Linked or not |
+| [One guide](#guides) | `GET https://osrsindex.com/api/v1/guides/<id>` | When you open a guide, and only when the site changed it since. Linked or not |
 
 Nothing goes out while you are on the login screen, apart from an Unlink you click there or an answer still on its
 way.
 
 ## What every request carries
 
-- **The plugin's version**, in the header `X-OSRS-Index-Plugin: 0.4.0`. It lets your account page show which version
+- **The plugin's version**, in the header `X-OSRS-Index-Plugin: 1.0.0`. It lets your account page show which version
   each linked client runs, and lets the site tell you when an update is really needed. The destinations connection
   carries it too.
-- **Your link token**, as `Authorization: Bearer osrsidx_…`, on every request except link start and link poll. The
-  token is how the site knows the request is yours.
+- **Your link token**, as `Authorization: Bearer osrsidx_…`, on every request except link start, link poll and the
+  guide downloads. The token is how the site knows the request is yours.
 - **Your IP address**, as any request to any website does. The site counts some of its limits per address.
 
 The requests go through RuneLite's own HTTP client, over HTTPS. The plugin adds only the version header to its own
@@ -150,6 +153,28 @@ A WebSocket that osrsindex.com sends your map places down. How to use it is in
   - another client with the same link connected: closed until you log in again, turn the setting back on or link
     again.
 
+## Guides
+
+Downloads osrsindex.com's guides for the Guides tab. See [[Guides|Guides]].
+
+- **When:** only when you open the Guides tab, or the panel with that tab showing, and when you open a guide. The
+  list is kept for an hour. A guide is kept until the list says the site changed it. Nothing goes on a timer, and a
+  failed download is asked again only when you click **Try again** or open the tab again.
+- **Carries:** the version header and `Accept: application/json`. When the plugin already has the list or the guide,
+  also `If-None-Match`, so an unchanged one answers `304` with no body. No token, no body, and nothing about your
+  character.
+- **Gets back:** the list of guides the site offers in RuneLite, or one guide's sections and steps.
+
+| Answer | What the plugin does |
+|---|---|
+| `200` with a guide or a list | Shows it, ignoring fields it does not know. |
+| `200` with a `version` it does not know | Shows "Update the plugin", and nothing of the guide. |
+| `304` | Keeps the copy it has. |
+| `404` | A site that does not serve guides yet, or a guide it no longer offers. The tab says which. |
+| Anything else, no answer, or a body over 1,500,000 bytes | Keeps any copy it has, and offers **Try again**. |
+
+The plugin keeps guides in memory only. Your progress is kept on your computer, and never sent.
+
 ## Inside your client
 
 These messages pass between plugins inside RuneLite, through its event bus. They never leave your computer. Any
@@ -172,11 +197,27 @@ OSRS Index tells other plugins by the same author that it is present, on the nam
 
 | Message | When | Data |
 |---|---|---|
-| `hello` | When the plugin starts, and in reply to `discover` | `plugin` `osrsindex`, `name` `OSRS Index`, `version` `0.4.0`, `bus` 1, and empty `accepts` and `posts` lists |
+| `hello` | When the plugin starts, and in reply to `discover` | `plugin` `osrsindex`, `name` `OSRS Index`, `version` `1.0.0`, `bus` 1, and empty `accepts` and `posts` lists |
 | `discover` | When the plugin starts | `from` `osrsindex` |
 | `bye` | When the plugin stops | `plugin` `osrsindex` |
 
 That is all it says on the bus. It carries no character data.
+
+### To Shortest Path, from a guide
+
+**Walk there** on a guide step posts the same `shortestpath` `path` message as a place from the site's map.
+
+### To Quest Helper
+
+**Follow with Quest Helper** on a guide's quest step posts one message:
+
+| Namespace | Name | Data |
+|---|---|---|
+| `questhelper` | `start` | `quest`: Quest Helper's name for the quest; `source`: `OSRS Index` |
+
+Quest Helper does not read it yet. The plugin also listens for `questhelper` `selected`, which Quest Helper may post
+in a later version to say which quest it shows. It reads Quest Helper's name in RuneLite's plugin list and its
+**Auto start helper** setting, and never changes Quest Helper's settings.
 
 ## Pages it opens in your browser
 
@@ -190,5 +231,6 @@ any other, with your own sign-in on that site.
 | **Map at my location** | `https://osrsindex.com/map?x=<x>&y=<y>&plane=<plane>`, or the whole map before you log in |
 | **Account and linked clients** | `https://osrsindex.com/account#runelite` |
 | **More on osrsindex.com**, under a notice | The notice's page, always on `https://osrsindex.com` |
+| **Open on osrsindex.com**, on a guide step | The step's page, always on `https://osrsindex.com` |
 
 Every page it opens is on osrsindex.com.

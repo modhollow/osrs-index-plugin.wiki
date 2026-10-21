@@ -20,7 +20,9 @@ code**) in the panel. At login it only says in chat how to link.
   approval page can show which character is asking.
 - **While that code waits**, for up to 10 minutes, it asks every 15 seconds whether you approved it. Those requests
   carry only the code.
-- **Nothing else.** The sync, the sync settings, the destinations connection and Unlink all need a link.
+- **Nothing else** about you. The sync, the sync settings, the destinations connection and Unlink all need a link.
+  When you open the Guides tab, the plugin downloads guides, linked or not, but those requests send nothing about
+  your character. See [[Guides|Guides]].
 
 ## The sync
 
@@ -147,12 +149,13 @@ The settings are all under **What to sync**, and all on by default. See [[Settin
 ### Progress values
 
 - **Fields:** about 2,200 of the game's progress values (varbits and varps), each by its RuneLite name and its
-  number. In this release that is 1,799 varbits and 422 varps, in these groups: combat achievement tasks,
+  number. In this release that is 1,774 varbits and 411 varps, in these groups: combat achievement tasks,
   achievement diary tasks, slayer, quest progress, music unlocks, clues, minigames, pets, fairy rings and prayer
   unlocks.
 - **Slayer:** while you have a Slayer task, also `SLAYER_TASK_NAME` and `SLAYER_TASK_AREA`, the task's name and its
   area when it has one, as RuneLite's own Slayer plugin reads them.
-- **Never included:** values for Leagues, the player-owned house, interface settings and debug.
+- **Never included:** values for Leagues, the player-owned house, interface settings and options, debug, or account
+  details such as bank PIN state, account credit or display name changes.
 - **When:** checked every 25 game ticks (15 seconds), and sent when any changed.
 - osrsindex.com can add values to this list, or replace it, within the same exclusions. See
   [[What osrsindex.com can change|What-the-site-can-change]].
@@ -184,7 +187,11 @@ osrsindex.com can change several of these waits, within limits the plugin sets. 
 - Your password, your RuneScape login, or anything that would let someone log in as you.
 - Chat, apart from the name and number in a kill count line.
 - Other players: names, gear or anything else. Not even their collection log.
-- Leagues, player-owned house and interface settings values, whatever osrsindex.com asks.
+- Anything from a world whose progress is not your account's own: Leagues, Deadman, beta, quest speedrunning,
+  tournament, Fresh Start, PvP Arena and Last Man Standing worlds. On those the plugin reads, keeps and sends nothing
+  for the sync, and starts again when you are back on a normal world.
+- Values for the player-owned house, interface settings and options, or account details, whatever osrsindex.com
+  asks.
 - A part you turned off, whatever osrsindex.com asks.
 
 ## What stays on your computer
@@ -200,8 +207,10 @@ sends what it collected.
 | Kill counts | The game shows each one only when it goes up. |
 | Item stores seen | RuneLite can read a store only while it is open or checked. |
 | When the item stores and kill counts last changed | So the site can date them. |
+| Your progress in each guide, and which guide you follow | So a guide picks up where you left it. Never sent. |
+| The items in your bank, as you last saw it | So a guide can tell what you own. Never sent. |
 
-The bank is held in memory only, until you log out.
+The bank the sync sends is held in memory only, until you log out. The guides' copy keeps only item ids and amounts.
 
 ## An example sync
 

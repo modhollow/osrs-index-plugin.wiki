@@ -11,6 +11,12 @@ Open the settings from RuneLite's configuration panel: find **OSRS Index** in th
 | [Collection log](#collection-log) | What to sync | on |
 | [Location](#location) | What to sync | on |
 | [Receive destinations](#receive-destinations) | Walk here from the site | on |
+| [Show guides](#show-guides) | Guides | on |
+| [World map marker](#world-map-marker) | Guides | on |
+| [Minimap arrow](#minimap-arrow) | Guides | on |
+| [Tile highlight](#tile-highlight) | Guides | on |
+| [Step box](#step-box) | Guides | on |
+| [Hand quest steps to Quest Helper](#hand-quest-steps-to-quest-helper) | Guides | on |
 
 ## Account token
 
@@ -18,8 +24,8 @@ Your link token. It is filled in for you when you click **Link with osrsindex.co
 site. You can also paste one from your account page on osrsindex.com. A token from osrsindex.com starts with
 `osrsidx_`. RuneLite hides its value.
 
-- **Empty:** the client is not linked, and nothing is sent, apart from the link request that **Link with
-  osrsindex.com** starts. See [[What the plugin sends|What-the-plugin-sends]].
+- **Empty:** the client is not linked, and nothing about your character is sent, apart from the link request that
+  **Link with osrsindex.com** starts. Guides still download when you open them. See [[What the plugin sends|What-the-plugin-sends]].
 - **Changing it** starts afresh: everything is sent again under the new token, and the site's sync settings are asked
   for again.
 - **Clearing it** is not the same as **Unlink this client**: it stops sending, but it does not revoke the link on the
@@ -82,3 +88,39 @@ at once, by Shortest Path. It receives only the places you send, and only while 
 logged in.
 
 Off closes the connection. See [[Walk here from the site|Walk-here-from-the-site]].
+
+## Guides
+
+*osrsindex.com's step-by-step guides, followed in the OSRS Index panel.* See [[Guides|Guides]].
+
+### Show guides
+
+A Guides tab in the OSRS Index panel. Guides are downloaded from osrsindex.com only when you open that tab or a
+guide, and need no link. Your progress stays on this computer.
+
+Off hides the tab, and with it everything on the game screen. Nothing is downloaded. Your progress stays.
+
+### World map marker
+
+Mark the place of the guide's current step on the world map.
+
+### Minimap arrow
+
+Point the way to the current step's place on the minimap, when it is on your floor.
+
+### Tile highlight
+
+Outline the current step's tile in the game world when it is in view.
+
+### Step box
+
+Show the current step in a box on the game screen, as Quest Helper does. It hides while Quest Helper guides the
+step's quest.
+
+### Hand quest steps to Quest Helper
+
+When the Quest Helper plugin is on, let it guide a guide's quest steps. The guide moves on by itself when the quest
+is finished.
+
+Off, or with Quest Helper off, this plugin guides quest steps itself, with their own text, box, tile, arrow and map
+point.

@@ -14,8 +14,8 @@ describes, on its built-in values.
 - **Turn on what you turned off.** A part you switched off in the plugin's settings stays off. The site can only
   pause more.
 - **Send more than [[What the plugin sends|What-the-plugin-sends]] lists.** It can add progress values, or replace
-  the list, within the limits below, and change nothing else that is sent. Values for Leagues, the player-owned house, interface settings and debug are refused, under any
-  name.
+  the list, within the limits below, and change nothing else that is sent. Values for Leagues, the player-owned
+  house, interface settings and options, debug and account details are refused, under any name.
 - **Shorten the wait after a stored sync** below 31 seconds, which is the site's own limit plus a second.
 - **Send you to another site.** A notice's button opens a page on osrsindex.com only.
 
@@ -43,10 +43,15 @@ A value outside its range is held at the nearest end of it.
 ### Progress values
 
 - **Add** sends the built-in list plus the site's. **Replace** sends only the site's.
-- Each value is named as RuneLite names it, and the plugin refuses any name that matches its exclusions: names for
-  Leagues, the player-owned house, settings, temporary values, debug, toggles, hiding, filters, selections,
-  scrolling, menus, interfaces and tabs. It
-  also refuses the number of any excluded value under another name, and a few names the site keeps for itself.
+- **A value this release knows** goes only under its own RuneLite name, and only when it is on the plugin's built-in
+  list. So the site can drop values or put them back, but cannot reach a setting or an account value by giving its
+  number a progress name.
+- **A value newer than this release** goes only under a progress name: one with quest, diary, combat achievement,
+  slayer, music, clue, minigame, pet, fairy ring or prayer unlock in it, as RuneLite names those.
+- Either way the plugin refuses any name that matches its exclusions: names for Leagues, the player-owned house,
+  settings and options, temporary values, debug, toggles, hiding, filters, selections, scrolling, menus, interfaces,
+  tabs, colours, prompts, bans, the bank PIN, the account, login, display names and bonds. It also refuses the number
+  of any excluded value, and a few names the site keeps for itself.
 - The site can list at most 4,000 varbits and 1,000 varps, and the whole part must stay within about 100,000 bytes.
   Values past either limit are ignored.
 - A value the game will not let RuneLite read is skipped for the rest of the session.

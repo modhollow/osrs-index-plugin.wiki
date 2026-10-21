@@ -7,6 +7,8 @@ not control or verify.
 
 - **What it sends** is in [[What the plugin sends|What-the-plugin-sends]].
 - **Every request**, and what comes back, is in [[Connections it makes|Connections-it-makes]].
+- **The short version,** with your link token and what the plugin never does, is in
+  [[Security and your data|Security-and-your-data]].
 - **On the site,** what the plugin sends is shown on your character page, at
   [osrsindex.com/tracker](https://osrsindex.com/tracker), while you are signed in. The site says only you can see it.
 - **Location:** osrsindex.com says it keeps your latest point only. The plugin sends each change.
@@ -22,9 +24,12 @@ The plugin keeps these in your RuneLite profile:
 - the collection log items it has seen;
 - your kill counts;
 - the item stores it has seen;
-- when the item stores and kill counts last changed.
+- when the item stores and kill counts last changed;
+- your progress in each guide, and which guide you follow;
+- your bank as you last saw it, for the guides to tell what you own.
 
-The plugin collects the last four while you play, even while this client is unlinked or their setting is off. They
+Guide progress, and the bank kept for the guides, are never sent by the guides. The plugin collects the collection log, kill counts, item stores and their times
+while you play, even while this client is unlinked or their setting is off. They
 stay there after you unlink. They are sent only in a sync, only while this client is linked, and only while their
 setting is on. Linking, or turning the setting back on, sends what was collected.
 
@@ -34,6 +39,7 @@ setting is on. Linking, or turning the setting back on, sends what was collected
 |---|---|
 | One kind of data | Turn its setting off under **What to sync**. See [[Settings reference\|Settings-reference]]. |
 | Places from the site's map | Turn off **Receive destinations**. |
+| Guide downloads | Turn off **Show guides**, or just do not open the Guides tab. |
 | Everything, for now | Turn the plugin off in RuneLite's plugin list. The link stays. |
 | Everything, for good | Click **Unlink this client** in the panel. It also revokes the link on the site. |
 

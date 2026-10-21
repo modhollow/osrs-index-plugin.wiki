@@ -1,5 +1,36 @@
 # Version history
 
+## 1.0.0 (2026-10-20)
+
+The first release for the RuneLite Plugin Hub. Everything in 0.5.0, plus the fixes from a full security review. See
+[[Security and your data|Security-and-your-data]].
+
+- **No sync from worlds with their own progress.** On Leagues, Deadman, beta, quest speedrunning, tournament, Fresh
+  Start, PvP Arena and Last Man Standing worlds the plugin reads and sends nothing, so they can no longer replace
+  your character's data on the site.
+- **Text from osrsindex.com is shown as text** in the panel, tooltips, chat, the world map and the step box. Markup
+  in it is never drawn.
+- **The link token** is cleaned of spaces and invisible characters from a paste, checked before it is sent, and
+  never written to RuneLite's log. Unlink always forgets it, even when the site cannot be reached.
+- **Progress values chosen by the site** are held to the plugin's own list, or to new values named as progress.
+  Interface options, colours and account details such as bank PIN state are excluded.
+- **Another player's collection log** is never read when the plugin cannot tell whose it is.
+- **A refused sync** waits 31 seconds before the next, and says so in chat once, not every few seconds.
+- **Answers from the site and its relay** are size-limited, and a broken one can no longer freeze the client, stop
+  syncing or leave linking stuck. Guide item names are looked up once, not once per line.
+- **The Guides panel** builds only while it is on screen, and folds long pick-up lists as it folds lists to bring.
+
+## 0.5.0 (2026-10-20)
+
+- **Guides.** A Guides tab follows osrsindex.com's step-by-step guides in game, as Quest Helper shows a quest: the
+  current step's text, items to bring checked against your inventory and bank, requirements checked against your
+  character, a step box on the game screen, the step's tile outlined, a minimap arrow, a world map point, and Walk
+  there with Shortest Path. Steps tick themselves when
+  your character completes them. Progress stays in your RuneLite profile, per character. See [[Guides|Guides]].
+- **Quest steps go to Quest Helper** when it is on: this plugin leads you to the quest's start, then hides its box
+  and markers while Quest Helper guides the quest, and moves on when it is finished.
+- **Guides download without a link,** only when you open the Guides tab, and carry nothing about your character.
+
 ## 0.4.0 (2026-10-18)
 
 - **osrsindex.com can adjust the plugin without an update.** Once linked, the plugin asks the site for its sync

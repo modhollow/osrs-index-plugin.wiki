@@ -53,3 +53,13 @@ The site's text is plain: markup in it shows as text, and is never drawn.
 | osrsindex.com sent *place* (x, y, plane), but Shortest Path is not on. | Install or turn on Shortest Path, then send the place again. |
 
 See [[Walk here from the site|Walk-here-from-the-site]].
+
+## Guides
+
+| Message | Meaning |
+|---|---|
+| OSRS Index: Routing to *place* (x, y, plane) with Shortest Path. | You clicked **Walk there** on a guide step. |
+| OSRS Index: Shortest Path is not on, so the way to *place* (x, y, plane) cannot be drawn. Install or turn it on, then click Walk there again. | **Walk there** needs the Shortest Path plugin. |
+| OSRS Index: Asked Quest Helper to show *quest*. If it does not, open the Quest List, right-click *quest* and pick Start Quest Helper. | You clicked **Follow with Quest Helper**. |
+
+See [[Guides|Guides]].

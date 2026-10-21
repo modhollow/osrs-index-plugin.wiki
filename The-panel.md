@@ -1,8 +1,13 @@
 # The panel
 
-The **OSRS Index** panel is the compass rose in RuneLite's sidebar. It has three states: not linked, a code
-waiting, and linked. A notice from osrsindex.com, when there is one, sits above all of them. The last line always
-says whether this client is listening for places sent from the site.
+The **OSRS Index** panel is the compass rose in RuneLite's sidebar. It has two tabs, **Account** and **Guides**.
+With **Show guides** off, there are no tabs, and the panel shows the account part only.
+
+The **Account** tab has three states: not linked, a code waiting, and linked. A notice from osrsindex.com, when there
+is one, sits above all of them. The last line always says whether this client is listening for places sent from the
+site.
+
+The **Guides** tab is described in [[Guides|Guides]].
 
 ## Not linked
 
